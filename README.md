@@ -31,6 +31,21 @@ kubectl apply -k manifests/
 kubectl get pods -n url-shortener
 ```
 
+## Deployment mit ArgoCD
+
+ArgoCD wird in Minikube im Namespace `argocd` installiert. Danach kann die
+Application angewendet werden:
+
+```powershell
+kubectl create namespace argocd
+kubectl apply --server-side -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl apply -f argocd/url-shortener-application.yaml
+```
+
+ArgoCD liest dann dieses GitOps Repository und synchronisiert den Pfad
+`manifests/` in den Cluster. Aenderungen an den YAML Dateien werden dadurch zum
+gewuenschten Zustand des Clusters.
+
 Zum Testen auf Windows ist Port-Forwarding am einfachsten:
 
 ```powershell
