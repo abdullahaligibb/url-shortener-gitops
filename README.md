@@ -12,7 +12,7 @@ GitOps Repository beschreibt nur den gewuenschten Zustand im Kubernetes Cluster.
 - MariaDB Deployment mit PersistentVolumeClaim
 - Keeper Deployment und interner ClusterIP Service
 - Shorty Deployment und NodePort Service
-- Secret fuer lokale Demo-Werte
+- Secret muss lokal oder ueber ein Secret-Tool erstellt werden
 - ConfigMap fuer die Datenbank-Initialisierung
 
 ## Lokal mit Minikube deployen
@@ -27,6 +27,10 @@ minikube image build -t url-shortener-shorty:minikube ../url-shortener/shorty
 Danach kann der Stack deployed werden:
 
 ```powershell
+kubectl apply -f manifests/namespace.yaml
+Copy-Item manifests/secret.yaml.example manifests/secret.yaml
+# Danach in manifests/secret.yaml lokale Werte setzen.
+kubectl apply -f manifests/secret.yaml
 kubectl apply -k manifests/
 kubectl get pods -n url-shortener
 ```
@@ -45,6 +49,10 @@ kubectl apply -f argocd/url-shortener-application.yaml
 ArgoCD liest dann dieses GitOps Repository und synchronisiert den Pfad
 `manifests/` in den Cluster. Aenderungen an den YAML Dateien werden dadurch zum
 gewuenschten Zustand des Clusters.
+
+Das Secret `url-shortener-secrets` wird nicht von ArgoCD aus Git verwaltet,
+damit keine Passwoerter im Repository liegen. Es muss vorher lokal im Cluster
+erstellt werden.
 
 Zum Testen auf Windows ist Port-Forwarding am einfachsten:
 
