@@ -17,6 +17,8 @@ metadata:
   namespace: url-shortener
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: mariadb
@@ -25,6 +27,7 @@ spec:
       labels:
         app: mariadb
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: mariadb
           image: mariadb:11.4
