@@ -3,7 +3,10 @@ kind: Kustomization
 
 resources:
   - namespace.yaml
+  - serviceaccounts.yaml
+  - rbac.yaml
   - mariadb-init-configmap.yaml
   - mariadb.yaml
   - keeper.yaml
   - shorty.yaml
+  - ingress.yaml
